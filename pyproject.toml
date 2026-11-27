@@ -1,0 +1,26 @@
+[project]
+name = "can-pipeline"
+version = "0.1.0"
+description = "Pré-processamento do dataset CAN-bus 'This Car is Mine!' (Park & Kim, 2019)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+]
+
+[project.scripts]
+pipeline-can = "can_pipeline.local:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/can_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

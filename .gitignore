@@ -16,3 +16,6 @@ data/processed/*
 
 # Ambiente virtual
 .venv/
+
+# Testes
+.pytest_cache/

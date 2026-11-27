@@ -49,7 +49,7 @@ airflow-demo/
 
 ## Adaptações em relação ao artigo
 
-- **Arquivo único.** A atividade pede o uso de um único CSV. Foi usado `ThisCarIsMine/X/All_6.csv` em vez do `All_1.csv` sugerido como exemplo. O nome do arquivo é um parâmetro do DAG, então o pipeline funciona com qualquer CSV do dataset.
+- **Arquivo único.** A atividade pede o uso de um único CSV. Foi usado `ThisCarIsMine/B/All_6.csv` em vez do `All_1.csv` sugerido como exemplo. O nome do arquivo é um parâmetro do DAG, então o pipeline funciona com qualquer CSV do dataset.
 - **Regra "não varia entre motoristas" não aplicada.** Ela exige dados de vários motoristas para comparação. Com um único arquivo, o filtro de não influentes remove colunas **totalmente vazias** e colunas **constantes** (desvio padrão zero). Essa regra cobre a regra (3) do artigo e também evita divisão por zero na normalização.
 - **Passo (stride) entre janelas = 1 s.** O artigo não informa esse valor. Ele é um parâmetro do DAG (`passo`).
 - **Formato do CSV final.** Cada janela de 33 s é "achatada" em uma linha (formato largo), com colunas `atributo_t00` … `atributo_t32`.
@@ -69,7 +69,7 @@ airflow-demo/
 ### 1. Clonar o projeto e criar o `.env`
 
 ```powershell
-git clone <url-do-repositorio> airflow-demo
+git clone https://github.com/mariomaux/airflow-can-bus-pipeline.git airflow-demo
 cd airflow-demo
 Copy-Item .env.example .env
 ```
@@ -78,7 +78,7 @@ Copy-Item .env.example .env
 
 1. Acesse https://ieee-dataport.org/open-access/car-mine-driver-pattern-dataset-extracted-can-bus (pode exigir uma conta gratuita).
 2. Extraia o arquivo baixado.
-3. Copie `ThisCarIsMine/X/All_6.csv` para `data/raw/`.
+3. Copie `ThisCarIsMine/B/All_6.csv` para `data/raw/`.
 
 ### 3. Inicializar o Airflow (só na primeira vez)
 

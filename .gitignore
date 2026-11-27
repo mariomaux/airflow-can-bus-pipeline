@@ -1,0 +1,18 @@
+# Configuração local (cada pessoa cria a sua a partir do .env.example)
+.env
+
+# Gerados pelo Airflow
+logs/
+config/airflow.cfg
+__pycache__/
+
+# Dados (o dataset deve ser baixado do IEEE DataPort, ver README)
+data/raw/*
+data/tmp/*
+data/processed/*
+!data/raw/.gitkeep
+!data/tmp/.gitkeep
+!data/processed/.gitkeep
+
+# Ambiente virtual
+.venv/
